@@ -1,3 +1,18 @@
+// Portfolio analytics only; exclude student-facing and legacy paths.
+(function () {
+  var path = window.location.pathname;
+  if (!/^\/(?:$|(?:index|about|blog|k12|adult|systems)\.html$|(?:case-studies|blog)\/[^/]+\.html$)/.test(path)) return;
+  if (window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-8J4Q5DTF9P', {allow_google_signals: false, allow_ad_personalization_signals: false});
+  var tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-8J4Q5DTF9P';
+  document.head.appendChild(tag);
+})();
+
 (function () {
   // Header shadow + mobile menu
   var header = document.querySelector('.site-header');
